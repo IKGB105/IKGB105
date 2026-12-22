@@ -1,7 +1,7 @@
-# Hardware Systems Engineering  
+# Power Electronics & Motor Drives
 [My webpage](https://ikgb105.github.io/) 
 
-Electronics student at UAA (7th semester), building toward platform/system hardware engineering — the layers behind laptops, servers, and high-performance devices: PCB design, power delivery, signal & power integrity, thermal, and the embedded firmware that brings a board to life.
+Electronics Engineering student at UAA (7th semester, GPA 9.5/10), focused on power electronics and motor drives for electric and automotive systems: inverters, gate drive, control loops, and the PCBs and firmware that make them work on real hardware.
 
 **Aguascalientes, Mexico**
 
@@ -9,23 +9,28 @@ Electronics student at UAA (7th semester), building toward platform/system hardw
 
 ## What I'm doing
 
-Focused on building complete hardware systems — PCB design, power delivery, signal integrity, and the embedded firmware that brings a board to life, not just one layer in isolation. Most of my recent work is physical: I've designed and routed boards from schematic to fabrication-ready Gerbers, from an ARM Cortex-M platform to a handful of power electronics projects (SCR control, buck conversion, a Class D amplifier).
+I build power and control hardware end to end: simulate it in LTspice, lay it out in KiCad, check it thermally in COMSOL, then bring it up on the bench and find out what the simulation missed. This semester that meant a three-phase inverter and an analog state-observer motor controller, both built and debugged on real hardware.
 
-That systems-first instinct came from building a production safety-interlock system — a hardware relay wired into a real machine, driven by firmware and a web API, actually running at a food manufacturing plant. Earlier coursework in computer architecture (a RISC-V simulator, synthesized on real FPGAs) gave me a low-level view of why CPUs are designed the way they are, but my focus now is the physical/platform side — the board, the power delivery, and the signals.
+That systems-first instinct came from building a production safety-interlock system — a hardware relay wired into a real machine, driven by firmware and a web API, actually running at a food manufacturing plant.
 
 Spend most of my time on:
+- Power electronics: three-phase inverters, SPWM with dead-time, isolated gate drive, buck/linear regulators, hot-swap protection
+- Control: state-space design, pole placement, state observers, analog PID
 - PCB design in KiCad — schematic capture through fabrication-ready routing
-- Power delivery & power integrity: SCR control, buck conversion, hot-swap protection, multiphase VRM — validated with LTspice and COMSOL thermal FEM
-- Signal integrity: S-parameter/impedance simulation of RF and high-speed traces (openEMS/FDTD)
-- Embedded systems (STM32, FreeRTOS, custom drivers) and production hardware/firmware/software integration
-- Thermal management and bring-up/debug of real hardware — not just simulation
-- Debugging with OpenOCD/GDB when things don't work (which is often)
+- Thermal validation with COMSOL FEM, and bring-up/debug of real hardware — not just simulation
+- Embedded systems (STM32 F4/H5, FreeRTOS, Linux SBCs) and production hardware/firmware/software integration
 
 ---
 
 ## Main projects
 
-**These line up most with where I'm headed — complete systems, not isolated pieces:**
+**These line up most with where I'm headed:**
+
+### Motor Drives & Control
+
+- **[Three-Phase Inverter](https://github.com/IKGB105/Three-Phase-Inverter)** — Team project (with [Orlando Contreras](https://github.com/DasReyxr) and [Kevin Lara](https://github.com/Gyonyu)): DC-to-three-phase inverter for an electric machines course. Sine-PWM from a lookup table on the STM32H5's advanced timer, complementary outputs with hardware dead-time, IR2110 half-bridge drivers behind optocoupler isolation. Debugged shoot-through on the prototype; I finished the schematic and routed the power board, power planes and high-current paths included.
+- **[Analog Motor Position Mirroring](https://github.com/IKGB105/Analog-Motor-Position-Mirroring)** — Team project (same team): a DC motor copies the angle of a reference potentiometer using state feedback by pole placement and a full-order observer built entirely from op-amps, so velocity is estimated without a tachometer. I characterized the motor for the plant model and built, soldered and brought up the board.
+- **[Analog PID Control of a Series RLC Circuit](https://github.com/IKGB105/PID-RLC)** — Team project (same team): op-amp PID designed by root locus / pole placement to remove the ~53% step-response overshoot of an underdamped RLC plant.
 
 ### ARM Processor PCB Design (KiCad)
 [STM32F446-Bovine-DevBoard](https://github.com/IKGB105/STM32F446-Bovine-DevBoard)
@@ -38,19 +43,17 @@ Designed and routed a 2-layer PCB around an ARM Cortex-M MCU (QFP package), from
 
 Used a ground pour across the stackup to keep return paths short on a design that doesn't have the luxury of a dedicated internal ground plane, plus a DC power-integrity pass on the board's power delivery network. Fully routed with fabrication-ready Gerbers and drill files — this one is designed to actually be built, not just simulated.
 
-My only real complex physical-hardware project so far, which is exactly the piece a pure-digital-design background doesn't prove on its own.
 
-### Signal Integrity
-- **[nRF905 RF Transceiver PCB](https://github.com/UAA-F14/NRF905)** — Team project: 433/868/915MHz RF front-end around the Nordic nRF905, with a differential loop-antenna matching network (L/C). Sliced the matching-network trace out of the routed board (KiCad → Gerbers) and ran an S-parameter/impedance FDTD simulation in openEMS to see how the network actually behaves across the band, not just on paper.
+### RF & Signal Integrity
+- **[nRF905 RF Transceiver PCB](https://github.com/IKGB105/NRF905)** — Team project: 433/868/915MHz RF front-end around the Nordic nRF905, with a differential loop-antenna matching network (L/C). Sliced the matching-network trace out of the routed board (KiCad → Gerbers) and ran an S-parameter/impedance FDTD simulation in openEMS to see how the network actually behaves across the band, not just on paper. I wrote the SPI driver and TX/RX test scripts for the 915 MHz link on an Orange Pi.
 
 ### Power Electronics — SPICE, PCB & Thermal FEM
-Six designs spanning linear/switching supplies, hot-swap protection, multiphase VRM, and closed-loop control, documented as an honest engineering logbook: every result marked calculated, simulated, or pending.
+Designs spanning linear/switching supplies and hot-swap protection, documented as an honest engineering logbook: every result marked calculated, simulated, or pending.
 
 - **[Adjustable LM317 Power Supply](https://github.com/IKGB105/LM317-Adjustable-PowerSupply)** — Full design loop: LTspice simulation of the adjustable topology, KiCad PCB layout, COMSOL thermal FEM study of the regulator's worst-case temperature. The simulation step caught a real 76mV arithmetic error in an earlier hand calculation before it propagated into the thermal analysis.
-- **[Adjustable LM2596 Buck Converter](https://github.com/IKGB105/LM2596-Adjustable-Buck-Converter)** — Companion project built for hands-on KiCad layout practice (trace sizing, ground-plane strategy, via stitching) before moving into multiphase VRM work. A COMSOL thermal sweep found the real thermal limit wasn't the regulator IC — it was the catch diode, root-caused to an isolated ground via at its anode; fix proposed, not yet built.
+- **[Adjustable LM2596 Buck Converter](https://github.com/IKGB105/LM2596-Adjustable-Buck-Converter)** — Companion project built for hands-on KiCad layout practice (trace sizing, ground-plane strategy, via stitching). A COMSOL thermal sweep found the real thermal limit wasn't the regulator IC — it was the catch diode, root-caused to an isolated ground via at its anode; fix proposed, not yet built.
 - **[Hot-Swap eFuse (LTC4215)](https://github.com/IKGB105/EFUSE-LTC4215-HotSwap)** — 12V hot-swap front-end: controlled inrush, latching overcurrent shutdown, auto-retry undervoltage lockout, validated in LTspice against the IC's own startup-delay behavior. A coupled electrical-thermal COMSOL model found the copper pours themselves were the dominant heat source at the rated 15A — not the MOSFET or sense resistor — driving a lower, thermally-safe continuous-current recommendation.
 - **[eFuse Telemetry Front-End (STM32)](https://github.com/IKGB105/EFUSE-LTC4215-Telemetry-STM32)** — STM32F411 I2C telemetry front-end for the LTC4215 eFuse above: the embedded side of the same power-delivery problem, reading real current/voltage/fault state off the hot-swap controller.
-- **[Analog PID Control of a Series RLC Circuit](https://github.com/IKGB105/PID-RLC)** — Team project (with [Orlando Contreras](https://github.com/DasReyxr) and [Kevin Lara](https://github.com/Gyonyu)): op-amp based PID controller designed by root locus / pole placement to eliminate the step-response overshoot of an underdamped RLC plant (predicted ~53% open-loop overshoot).
 - **[Power Electronics PCBs](https://github.com/IKGB105/PCBs-POWER-ELECTRONICS)** — Four coursework PCBs (SCR/thyristor firing controller, buck converter, STM32-controlled Class D amplifier, two-board protected voltage supply with short-circuit protection), each fully routed and rendered.
 
 ### IoT Safety Checklist & Hardware Interlock System (Raspberry Pi / Node.js)
@@ -67,6 +70,9 @@ Also includes:
 - Audited supervisor override flow
 
 This is my strongest example of full-stack integration — hardware, firmware, and software, actually deployed and running, not a class exercise. It's the project that made me want to keep working across the whole stack instead of picking just one.
+
+### Robotic Arm Controlled by Vision — [OPI-Robotic-Arm-Control-Vision](https://github.com/IKGB105/OPI-Robotic-Arm-Control-Vision)
+Team project: a 4-servo arm copies a person's arm in real time, with no glove or sensors. A phone streams video over USB to an Orange Pi 4 Pro (RK3588), MediaPipe finds the pose and hand landmarks, and I wrote the vision math that turns them into servo angles (vectors and dot products for shoulder and elbow, shoulder-line rotation for the base, thumb–index distance for the gripper).
 
 ### IK-Dron — 5" FPV Racing Drone
 [IK-Dron](https://github.com/IKGB105/IK-Dron)
@@ -101,9 +107,10 @@ Team project (with [Orlando Contreras](https://github.com/DasReyxr)): diagnosed 
 
 ## Languages & Tools
 
-**PCB & Power:** KiCad, LTspice, COMSOL (thermal FEM)  
+**PCB & Power:** KiCad, LTspice, COMSOL (thermal FEM), IR2110 gate drive, SPWM/dead-time  
+**Control:** state-space, pole placement, state observers, analog PID, MATLAB  
 **Signal Integrity:** openEMS (FDTD), S-parameter/impedance analysis  
-**Embedded Platforms:** STM32F411, STM32F446, Arduino, ESP32, AVR ATmega8515  
+**Embedded Platforms:** STM32H5, STM32F411, STM32F446, Orange Pi, Raspberry Pi, Arduino, ESP32, AVR ATmega8515  
 **Programming:** Python (simulators, automation), C (embedded), ARM Assembly, C++ (a bit), AVR Assembly  
 **Tools & Debug:** Git, LaTeX, OpenOCD/GDB  
 **Earlier coursework:** Verilog, VHDL, Amaranth HDL, Xilinx (ISE/Vivado, Spartan-6), Gowin EDA (Tang Nano 1K), GTKWave
