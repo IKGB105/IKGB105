@@ -9,7 +9,7 @@ Electronics Engineering student at UAA (7th semester, GPA 9.5/10), focused on po
 
 ## What I'm doing
 
-I build power and control hardware end to end: simulate it in LTspice, lay it out in KiCad, check it thermally in COMSOL, then bring it up on the bench and find out what the simulation missed. This semester that meant a three-phase inverter and an analog state-observer motor controller, both built and debugged on real hardware.
+I build power and control hardware end to end: simulate it in LTspice, lay it out in KiCad, check it thermally in COMSOL, then bring it up on the bench and find out what the simulation missed. This semester that meant a three-phase inverter verified on a prototype and an analog state-observer motor controller, built and running.
 
 That systems-first instinct came from building a production safety-interlock system — a hardware relay wired into a real machine, driven by firmware and a web API, actually running at a food manufacturing plant.
 
@@ -28,8 +28,8 @@ Spend most of my time on:
 
 ### Motor Drives & Control
 
-- **[Three-Phase Inverter](https://github.com/IKGB105/Three-Phase-Inverter)** — Team project (with [Orlando Contreras](https://github.com/DasReyxr) and [Kevin Lara](https://github.com/Gyonyu)): DC-to-three-phase inverter for an electric machines course. Sine-PWM from a lookup table on the STM32H5's advanced timer, complementary outputs with hardware dead-time, IR2110 half-bridge drivers behind optocoupler isolation. Debugged shoot-through on the prototype; I finished the schematic and routed the power board, power planes and high-current paths included.
-- **[Analog Motor Position Mirroring](https://github.com/IKGB105/Analog-Motor-Position-Mirroring)** — Team project (same team): a DC motor copies the angle of a reference potentiometer using state feedback by pole placement and a full-order observer built entirely from op-amps, so velocity is estimated without a tachometer. I characterized the motor for the plant model and built, soldered and brought up the board.
+- **[Three-Phase Inverter](https://github.com/IKGB105/Three-Phase-Inverter)** — Team project (with [Orlando Contreras](https://github.com/DasReyxr) and [Kevin Lara](https://github.com/Gyonyu)): DC-to-three-phase inverter for an electric machines course. Sine-PWM from a lookup table on the STM32H5's advanced timer, complementary outputs with hardware dead-time, IR2110 half-bridge drivers behind optocoupler isolation. We fixed shoot-through and got all three phases working on a protoboard prototype (tested without load so far). I finished the schematic and routed the power PCB, power planes and high-current paths included; the PCB hasn't been fabricated yet.
+- **[Analog Motor Position Mirroring](https://github.com/IKGB105/Analog-Motor-Position-Mirroring)** — Team project (same team): a DC motor copies the angle of a reference potentiometer using state feedback by pole placement and a full-order observer built entirely from op-amps, so velocity is estimated without a tachometer. I characterized the motor and did the control calculations; the team built the protoboard version, we designed the PCB together, and I soldered it.
 - **[Analog PID Control of a Series RLC Circuit](https://github.com/IKGB105/PID-RLC)** — Team project (same team): op-amp PID designed by root locus / pole placement to remove the ~53% step-response overshoot of an underdamped RLC plant.
 
 ### ARM Processor PCB Design (KiCad)
@@ -45,7 +45,7 @@ Used a ground pour across the stackup to keep return paths short on a design tha
 
 
 ### RF & Signal Integrity
-- **[nRF905 RF Transceiver PCB](https://github.com/IKGB105/NRF905)** — Team project: 433/868/915MHz RF front-end around the Nordic nRF905, with a differential loop-antenna matching network (L/C). Sliced the matching-network trace out of the routed board (KiCad → Gerbers) and ran an S-parameter/impedance FDTD simulation in openEMS to see how the network actually behaves across the band, not just on paper. I wrote the SPI driver and TX/RX test scripts for the 915 MHz link on an Orange Pi.
+- **[nRF905 RF Transceiver PCB](https://github.com/IKGB105/NRF905)** — Team project: 433/868/915MHz RF front-end around the Nordic nRF905, with a differential loop-antenna matching network (L/C). Sliced the matching-network trace out of the routed board (KiCad → Gerbers) and ran an S-parameter/impedance FDTD simulation in openEMS to see how the network actually behaves across the band, not just on paper. I wrote the SPI driver on an Orange Pi, tested the boards, and pushed the 915 MHz link until it streamed the Bad Apple video between them.
 
 ### Power Electronics — SPICE, PCB & Thermal FEM
 Designs spanning linear/switching supplies and hot-swap protection, documented as an honest engineering logbook: every result marked calculated, simulated, or pending.
