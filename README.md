@@ -11,14 +11,14 @@ Electronics Engineering student at UAA (7th semester, GPA 9.5/10), focused on po
 
 I build power and control hardware end to end: simulate it in LTspice, lay it out in KiCad, check it thermally in COMSOL, then bring it up on the bench and find out what the simulation missed. This semester that meant a three-phase inverter verified on a prototype and an analog state-observer motor controller, built and running.
 
-That systems-first instinct came from building a production safety-interlock system — a hardware relay wired into a real machine, driven by firmware and a web API, actually running at a food manufacturing plant.
+That systems-first instinct came from building a safety-interlock prototype for a food manufacturing plant — a hardware relay in a machine's start circuit, driven by firmware and a web API.
 
 Spend most of my time on:
 - Power electronics: three-phase inverters, SPWM with dead-time, isolated gate drive, buck/linear regulators, hot-swap protection
 - Control: state-space design, pole placement, state observers, analog PID
 - PCB design in KiCad — schematic capture through fabrication-ready routing
 - Thermal validation with COMSOL FEM, and bring-up/debug of real hardware — not just simulation
-- Embedded systems (STM32 F4/H5, FreeRTOS, Linux SBCs) and production hardware/firmware/software integration
+- Embedded systems (STM32 F4/H5, FreeRTOS, Linux SBCs) and hardware/firmware/software integration
 
 ---
 
@@ -59,7 +59,7 @@ Designs spanning linear/switching supplies and hot-swap protection, documented a
 ### IoT Safety Checklist & Hardware Interlock System (Raspberry Pi / Node.js)
 [IOT-Safety-Checklist](https://github.com/IKGB105/IOT-Safety-Checklist)
 
-Production system deployed at a food manufacturing plant. Digitizes pre-shift machine safety checklists and physically interlocks machine startup — a Shelly smart relay wired into the start-button circuit only closes after the checklist is approved. Runs fully offline on a Raspberry Pi acting as its own:
+Prototype built for a food manufacturing plant, tested end to end; full production rollout is still pending. Digitizes pre-shift machine safety checklists and physically interlocks machine startup — a Shelly smart relay wired into the start-button circuit only closes after the checklist is approved. Runs fully offline on a Raspberry Pi acting as its own:
 - WiFi access point
 - Web server
 - REST API
@@ -69,7 +69,7 @@ Also includes:
 - Automatic WhatsApp alerts
 - Audited supervisor override flow
 
-This is my strongest example of full-stack integration — hardware, firmware, and software, actually deployed and running, not a class exercise. It's the project that made me want to keep working across the whole stack instead of picking just one.
+This is my strongest example of full-stack integration — hardware, firmware, and software working together outside a class assignment. It's the project that made me want to keep working across the whole stack instead of picking just one.
 
 ### Robotic Arm Controlled by Vision — [OPI-Robotic-Arm-Control-Vision](https://github.com/IKGB105/OPI-Robotic-Arm-Control-Vision)
 Team project: a 4-servo arm copies a person's arm in real time, with no glove or sensors. A phone streams video over USB to an Orange Pi 4 Pro (RK3588), MediaPipe finds the pose and hand landmarks, and I wrote the vision math that turns them into servo angles (vectors and dot products for shoulder and elbow, shoulder-line rotation for the base, thumb–index distance for the gripper).
@@ -122,7 +122,7 @@ Team project (with [Orlando Contreras](https://github.com/DasReyxr)): diagnosed 
 - 20+ completed projects
 - 10+ PCBs designed and routed in KiCad
 - 6 designs validated with LTspice/COMSOL/openEMS
-- 1 production system deployed and actually running
+- 1 full-stack hardware/software prototype built for a real plant
 - ~10,000 lines of actual code (not counting exercises)
 - 6 programming languages
 - Cambridge English B2 certified
