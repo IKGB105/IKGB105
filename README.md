@@ -1,5 +1,5 @@
 # Power Electronics & Motor Drives
-[My webpage](https://ikgb105.github.io/) 
+[My webpage](https://ikgb105.github.io/) · [LinkedIn](https://www.linkedin.com/in/iker-emiliano-garcia-barrera/) · [CV (PDF)](https://ikgb105.github.io/CV.pdf)
 
 Electronics Engineering student at UAA (7th semester, GPA 9.5/10), focused on power electronics and motor drives for electric and automotive systems: inverters, gate drive, control loops, and the PCBs and firmware that make them work on real hardware.
 
