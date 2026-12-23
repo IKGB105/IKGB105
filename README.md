@@ -86,22 +86,22 @@ Team project (with [Orlando Contreras](https://github.com/DasReyxr)): diagnosed 
 **Strong systems/embedded fundamentals — good supporting evidence:**
  * **RFID Access Control System (STM32F446)** — [RFID-Access-Control-using-STM32F446RETx](https://github.com/IKGB105/RFID-Access-Control-using-STM32F446RETx)
 
- * **FreeRTOS on STM32** — part of [UNI-CODES](https://github.com/IKGB105/UNI-CODES).
+ * **FreeRTOS on STM32** — part of [UNI-CODES](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/UNI-CODES).
 
- * **ARM Assembly** (13+ programs) — also in [UNI-CODES](https://github.com/IKGB105/UNI-CODES).
+ * **ARM Assembly** (13+ programs) — also in [UNI-CODES](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/UNI-CODES).
 
 
 **More academic / isolated-piece exercises — solid work, but narrower in scope than the above:**
 
- * **Booth Multiplier** (VHDL) — Part of the [VHDL-LABS](https://github.com/IKGB105/VHDL-LABS/tree/main/xilinx-labs/P7) coursework.
+ * **Booth Multiplier** (VHDL) — Part of the [VHDL-LABS](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/VHDL-LABS/xilinx-labs/P7) coursework.
 
- * **IEEE-754 Floating-Point Calculator** (VHDL) — [IEEE-754-Calc-VHDL](https://github.com/IKGB105/IEEE-754-Calc-VHDL)
+ * **IEEE-754 Floating-Point Calculator** (VHDL) — [IEEE-754-Calc-VHDL](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/IEEE-754-Calc-VHDL)
 
- * **FFT in Python** — [Py-FFT-Upscaling](https://github.com/IKGB105/Py-FFT-Upscaling)
+ * **FFT in Python** — [Py-FFT-Upscaling](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/Py-FFT-Upscaling)
 
- * **Transistor Amplifier Suite** (Python) — [transistor-designer-calculator](https://github.com/IKGB105/transistor-designer-calculator)
+ * **Transistor Amplifier Suite** (Python) — [transistor-designer-calculator](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/transistor-designer-calculator)
 
- * **RISC-V Simulator** — [RISC-V-CPU-Designs](https://github.com/IKGB105/RISC-V-CPU-Designs) — earlier computer-architecture coursework, kept for reference, not the current direction.
+ * **RISC-V Simulator** — [RISC-V-CPU-Designs](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/RISC-V-CPU-Designs) — earlier computer-architecture coursework, kept for reference, not the current direction.
 
 ---
 
