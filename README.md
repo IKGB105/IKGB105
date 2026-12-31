@@ -79,10 +79,6 @@ Team project: a 4-servo arm copies a person's arm in real time, with no glove or
 
 Team project (with [Orlando Contreras](https://github.com/DasReyxr)): diagnosed and flew a 5" racing drone after its original flight controller suffered an unrecoverable hardware failure. Migrated to a SpeedyBee F405 V4 stack on BetaFlight, then root-caused a "won't lift off, then disarms on takeoff" failure via the flight controller's CLI to a propeller/motor-rotation mismatch tripping BetaFlight's runaway-takeoff protection. Full day-by-day build log and a formal technical report included — real hardware/firmware debugging under a hard constraint (it has to actually fly).
 
-### Outsider — Blackstar Amp Control (AI-Assisted Fork) — [Outsider-AI-FIX](https://github.com/IKGB105/Outsider-AI-FIX)
-* An AI-assisted round of bug fixes and feature completions on a Linux GUI for controlling Blackstar ID-series guitar amplifiers over USB, forked from Jonathan Underwood's original, validated against a real Blackstar ID:15 TVP over the reverse-engineered USB protocol.
-
-
 **Strong systems/embedded fundamentals — good supporting evidence:**
  * **RFID Access Control System (STM32F446)** — [RFID-Access-Control-using-STM32F446RETx](https://github.com/IKGB105/RFID-Access-Control-using-STM32F446RETx)
 
