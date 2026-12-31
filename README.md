@@ -5,9 +5,9 @@
 
 Electronics Engineering student at UAA (7th semester, GPA 9.5/10). I like the whole system: the motor drive, the power stage, the firmware and the sensors working together on real hardware. I simulate in LTspice, lay out in KiCad, check thermals in COMSOL, then bring it up on the bench and find what the simulation missed. Every project below says what's verified on hardware and what's still pending.
 
-| 14 | 6 | 1 | 9.5 / 10 | B2 |
+| 14 | 5 | 1 | 9.5 / 10 | B2 |
 |:---:|:---:|:---:|:---:|:---:|
-| PCBs designed in KiCad | designs validated in simulation<br><sub>LTspice · COMSOL FEM · openEMS</sub> | FPV drone flown<br><sub>BetaFlight</sub> | GPA | Cambridge English<br><sub>certified</sub> |
+| PCBs designed in KiCad | designs validated in simulation<br><sub>LTspice · COMSOL FEM</sub> | FPV drone flown<br><sub>BetaFlight</sub> | GPA | Cambridge English<br><sub>certified</sub> |
 
 ---
 
@@ -63,9 +63,9 @@ The original flight controller died, so we migrated to a SpeedyBee F405 V4 on Be
 <a href="https://github.com/IKGB105/NRF905"><img src="assets/nrf905.jpg" alt="nRF905 RF transceiver PCB render"></a>
 
 **[nRF905 RF Transceiver PCB](https://github.com/IKGB105/NRF905)** · *team*<br>
-433/868/915 MHz front-end around the Nordic nRF905 with a differential loop-antenna L/C matching network, checked with an openEMS FDTD simulation of the routed trace. I wrote the SPI driver on an Orange Pi, tested the boards and pushed the 915 MHz link until it streamed Bad Apple between them.
+433/868/915 MHz front-end around the Nordic nRF905 with a differential loop-antenna L/C matching network. I wrote the SPI driver on an Orange Pi, tested the boards and pushed the 915 MHz link until it streamed Bad Apple between them.
 
-`RF` `openEMS` `SPI` `Orange Pi`
+`RF` `nRF905` `SPI` `Orange Pi`
 </td>
 </tr>
 <tr>
@@ -84,7 +84,7 @@ Prototype for a food manufacturing plant, tested end to end (production rollout 
 
 This is the project that made me want to work across the whole stack instead of picking one piece.
 
-`Raspberry Pi` `Node.js` `REST API` `relay interlock`
+`Raspberry Pi` `REST API` `Shelly relay` `interlock`
 </td>
 </tr>
 </table>
@@ -116,13 +116,13 @@ This is the project that made me want to work across the whole stack instead of 
 
 ## Languages & Tools
 
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat&logo=nodedotjs&logoColor=white) ![STM32](https://img.shields.io/badge/STM32-03234B?style=flat&logo=stmicroelectronics&logoColor=white) ![KiCad](https://img.shields.io/badge/KiCad-314CB0?style=flat&logo=kicad&logoColor=white) ![MATLAB](https://img.shields.io/badge/MATLAB-E16737?style=flat) ![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat&logo=raspberrypi&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black) ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white) ![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![STM32](https://img.shields.io/badge/STM32-03234B?style=flat&logo=stmicroelectronics&logoColor=white) ![KiCad](https://img.shields.io/badge/KiCad-314CB0?style=flat&logo=kicad&logoColor=white) ![MATLAB](https://img.shields.io/badge/MATLAB-E16737?style=flat) ![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat&logo=raspberrypi&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black) ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white) ![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
 
 | Area | Tools |
 |---|---|
 | **PCB & power** | KiCad, LTspice, COMSOL (thermal FEM), IR2110 gate drive, SPWM with dead-time, hot-swap protection |
-| **Control** | State-space, pole placement, state observers, analog PID, root locus, MATLAB, Jupyter |
+| **Control** | State-space, pole placement, state observers, analog PID, root locus, MATLAB (basic), Jupyter |
 | **Embedded** | STM32 (H5, F4) with CubeMX/HAL, FreeRTOS, OpenOCD/GDB, BetaFlight, Orange Pi, Raspberry Pi, Arduino, ESP32, AVR |
-| **Software** | C, Python, JavaScript/Node.js (REST APIs), ARM & AVR assembly, C++ (some), MediaPipe |
-| **RF & EM simulation** | openEMS (FDTD), COMSOL RF/EM, Webots (drone sim) |
+| **Software** | C, Python, ARM & AVR assembly, C++ (some), MediaPipe |
+| **Simulation** | COMSOL RF/EM (coursework), Webots (drone sim) |
 | **Earlier coursework** | Verilog, VHDL, Amaranth HDL, Xilinx ISE/Vivado, Gowin EDA, GTKWave |
