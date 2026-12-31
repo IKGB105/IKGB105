@@ -1,124 +1,128 @@
-# Power Electronics & Motor Drives
-[My webpage](https://ikgb105.github.io/) · [LinkedIn](https://www.linkedin.com/in/iker-emiliano-garcia-barrera/) · [CV (PDF)](https://ikgb105.github.io/CV.pdf)
+# Hi, I'm Iker 👋
+### Embedded Systems & Systems Integration — Automotive & Drones
 
-Electronics Engineering student at UAA (7th semester, GPA 9.5/10), focused on power electronics and motor drives for electric and automotive systems: inverters, gate drive, control loops, and the PCBs and firmware that make them work on real hardware.
+[![Website](https://img.shields.io/badge/Website-ikgb105.github.io-0F3460?style=flat)](https://ikgb105.github.io/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Iker_García-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/iker-emiliano-garcia-barrera/) [![CV](https://img.shields.io/badge/CV-PDF-E94560?style=flat)](https://ikgb105.github.io/CV.pdf) ![Location](https://img.shields.io/badge/Aguascalientes,_Mexico-555?style=flat)
 
-**Aguascalientes, Mexico**
+Electronics Engineering student at UAA (7th semester, GPA 9.5/10). I like the whole system: the motor drive, the power stage, the firmware and the sensors working together on real hardware. I simulate in LTspice, lay out in KiCad, check thermals in COMSOL, then bring it up on the bench and find what the simulation missed. Every project below says what's verified on hardware and what's still pending.
 
----
-
-## What I'm doing
-
-I build power and control hardware end to end: simulate it in LTspice, lay it out in KiCad, check it thermally in COMSOL, then bring it up on the bench and find out what the simulation missed. This semester that meant a three-phase inverter verified on a prototype and an analog state-observer motor controller, built and running.
-
-That systems-first instinct came from building a safety-interlock prototype for a food manufacturing plant — a hardware relay in a machine's start circuit, driven by firmware and a web API.
-
-Spend most of my time on:
-- Power electronics: three-phase inverters, SPWM with dead-time, isolated gate drive, buck/linear regulators, hot-swap protection
-- Control: state-space design, pole placement, state observers, analog PID
-- PCB design in KiCad — schematic capture through fabrication-ready routing
-- Thermal validation with COMSOL FEM, and bring-up/debug of real hardware — not just simulation
-- Embedded systems (STM32 F4/H5, FreeRTOS, Linux SBCs) and hardware/firmware/software integration
+| 14 | 6 | 1 | 9.5 / 10 | B2 |
+|:---:|:---:|:---:|:---:|:---:|
+| PCBs designed in KiCad | designs validated in simulation<br><sub>LTspice · COMSOL FEM · openEMS</sub> | FPV drone flown<br><sub>BetaFlight</sub> | GPA | Cambridge English<br><sub>certified</sub> |
 
 ---
 
-## Main projects
+## Featured projects
 
-**These line up most with where I'm headed:**
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/Three-Phase-Inverter"><img src="assets/inverter.jpg" alt="Three-phase inverter PCB render"></a>
 
-### Motor Drives & Control
+**[Three-Phase Inverter](https://github.com/IKGB105/Three-Phase-Inverter)** · *team*<br>
+Sine-PWM from a lookup table on the STM32H5's advanced timer, complementary outputs with hardware dead-time, IR2110 gate drivers behind opto-isolation. We fixed shoot-through and got all three phases running on a protoboard (no load yet). I did the schematic and routed the power PCB (not fabricated yet).
 
-- **[Three-Phase Inverter](https://github.com/IKGB105/Three-Phase-Inverter)** — Team project (with [Orlando Contreras](https://github.com/DasReyxr) and [Kevin Lara](https://github.com/Gyonyu)): DC-to-three-phase inverter for an electric machines course. Sine-PWM from a lookup table on the STM32H5's advanced timer, complementary outputs with hardware dead-time, IR2110 half-bridge drivers behind optocoupler isolation. We fixed shoot-through and got all three phases working on a protoboard prototype (tested without load so far). I finished the schematic and routed the power PCB, power planes and high-current paths included; the PCB hasn't been fabricated yet.
-- **[Analog Motor Position Mirroring](https://github.com/IKGB105/Analog-Motor-Position-Mirroring)** — Team project (same team): a DC motor copies the angle of a reference potentiometer using state feedback by pole placement and a full-order observer built entirely from op-amps, so velocity is estimated without a tachometer. I characterized the motor and did the control calculations; the team built the protoboard version, we designed the PCB together, and I soldered it.
-- **[Analog PID Control of a Series RLC Circuit](https://github.com/IKGB105/PID-RLC)** — Team project (same team): op-amp PID designed by root locus / pole placement to remove the ~53% step-response overshoot of an underdamped RLC plant.
+`STM32H5` `SPWM` `gate drive` `KiCad`
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/Analog-Motor-Position-Mirroring"><img src="assets/motor-mirroring.jpg" alt="Analog motor position controller PCB render"></a>
 
-### ARM Processor PCB Design (KiCad)
-[STM32F446-Bovine-DevBoard](https://github.com/IKGB105/STM32F446-Bovine-DevBoard)
+**[Analog Motor Position Mirroring](https://github.com/IKGB105/Analog-Motor-Position-Mirroring)** · *team*<br>
+A DC motor copies the angle of a reference pot using pole-placement state feedback and a full-order observer built entirely from op-amps, so velocity is estimated with no tachometer. I characterized the motor and did the control design; we designed the PCB together and I soldered it.
 
-Designed and routed a 2-layer PCB around an ARM Cortex-M MCU (QFP package), from schematic capture through final routing. Board includes:
-- USB connector for power and programming
-- 4 user pushbuttons plus a dedicated reset
-- 8 status LEDs
-- Expansion headers for BOOT mode selection, a camera interface, and general I/O
+`state-space` `observer` `op-amps` `KiCad`
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/OPI-Robotic-Arm-Control-Vision"><img src="assets/robotic-arm.jpg" alt="Robotic arm copying a person's arm in the lab"></a>
 
-Used a ground pour across the stackup to keep return paths short on a design that doesn't have the luxury of a dedicated internal ground plane, plus a DC power-integrity pass on the board's power delivery network. Fully routed with fabrication-ready Gerbers and drill files — this one is designed to actually be built, not just simulated.
+**[Robotic Arm Controlled by Vision](https://github.com/IKGB105/OPI-Robotic-Arm-Control-Vision)** · *team*<br>
+A 4-servo arm copies a person's arm in real time, no glove or sensors. A phone streams over USB to an Orange Pi 4 Pro (RK3588) running MediaPipe; I wrote the vision math that turns pose and hand landmarks into servo angles.
 
+`Python` `MediaPipe` `Orange Pi` `servo control`
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/IK-Dron"><img src="assets/ik-dron.jpg" alt="5-inch FPV drone"></a>
 
-### RF & Signal Integrity
-- **[nRF905 RF Transceiver PCB](https://github.com/IKGB105/NRF905)** — Team project: 433/868/915MHz RF front-end around the Nordic nRF905, with a differential loop-antenna matching network (L/C). Sliced the matching-network trace out of the routed board (KiCad → Gerbers) and ran an S-parameter/impedance FDTD simulation in openEMS to see how the network actually behaves across the band, not just on paper. I wrote the SPI driver on an Orange Pi, tested the boards, and pushed the 915 MHz link until it streamed the Bad Apple video between them.
+**[IK-Dron — 5" FPV Drone](https://github.com/IKGB105/IK-Dron)** · *team*<br>
+The original flight controller died, so we migrated to a SpeedyBee F405 V4 on BetaFlight. Root-caused a "disarms on takeoff" failure from the CLI to a prop/motor-direction mismatch tripping runaway-takeoff protection. Flew it, then added altitude hold with the onboard barometer.
 
-### Power Electronics — SPICE, PCB & Thermal FEM
-Designs spanning linear/switching supplies and hot-swap protection, documented as an honest engineering logbook: every result marked calculated, simulated, or pending.
+`BetaFlight` `STM32F405` `debugging` `build log`
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/EFUSE-LTC4215-HotSwap"><img src="assets/efuse-fem.jpg" alt="COMSOL thermal map of the eFuse board at 15 A"></a>
 
-- **[Adjustable LM317 Power Supply](https://github.com/IKGB105/LM317-Adjustable-PowerSupply)** — Full design loop: LTspice simulation of the adjustable topology, KiCad PCB layout, COMSOL thermal FEM study of the regulator's worst-case temperature. The simulation step caught a real 76mV arithmetic error in an earlier hand calculation before it propagated into the thermal analysis.
-- **[Adjustable LM2596 Buck Converter](https://github.com/IKGB105/LM2596-Adjustable-Buck-Converter)** — Companion project built for hands-on KiCad layout practice (trace sizing, ground-plane strategy, via stitching). A COMSOL thermal sweep found the real thermal limit wasn't the regulator IC — it was the catch diode, root-caused to an isolated ground via at its anode; fix proposed, not yet built.
-- **[Hot-Swap eFuse (LTC4215)](https://github.com/IKGB105/EFUSE-LTC4215-HotSwap)** — 12V hot-swap front-end: controlled inrush, latching overcurrent shutdown, auto-retry undervoltage lockout, validated in LTspice against the IC's own startup-delay behavior. A coupled electrical-thermal COMSOL model found the copper pours themselves were the dominant heat source at the rated 15A — not the MOSFET or sense resistor — driving a lower, thermally-safe continuous-current recommendation.
-- **[eFuse Telemetry Front-End (STM32)](https://github.com/IKGB105/EFUSE-LTC4215-Telemetry-STM32)** — STM32F411 I2C telemetry front-end for the LTC4215 eFuse above: the embedded side of the same power-delivery problem, reading real current/voltage/fault state off the hot-swap controller.
-- **[Power Electronics PCBs](https://github.com/IKGB105/PCBs-POWER-ELECTRONICS)** — Four coursework PCBs (SCR/thyristor firing controller, buck converter, STM32-controlled Class D amplifier, two-board protected voltage supply with short-circuit protection), each fully routed and rendered.
+**[Hot-Swap eFuse (LTC4215)](https://github.com/IKGB105/EFUSE-LTC4215-HotSwap)**<br>
+12 V hot-swap front-end: controlled inrush, latching overcurrent, UVLO with auto-retry, validated in LTspice. A coupled electrical-thermal COMSOL model showed the copper pours, not the MOSFET, were the main heat source at 15 A. Paired with an [STM32 I²C telemetry board](https://github.com/IKGB105/EFUSE-LTC4215-Telemetry-STM32).
 
-### IoT Safety Checklist & Hardware Interlock System (Raspberry Pi / Node.js)
-[IOT-Safety-Checklist](https://github.com/IKGB105/IOT-Safety-Checklist)
+`LTspice` `COMSOL FEM` `KiCad` `STM32`
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/NRF905"><img src="assets/nrf905.jpg" alt="nRF905 RF transceiver PCB render"></a>
 
-Prototype built for a food manufacturing plant, tested end to end; full production rollout is still pending. Digitizes pre-shift machine safety checklists and physically interlocks machine startup — a Shelly smart relay wired into the start-button circuit only closes after the checklist is approved. Runs fully offline on a Raspberry Pi acting as its own:
-- WiFi access point
-- Web server
-- REST API
+**[nRF905 RF Transceiver PCB](https://github.com/IKGB105/NRF905)** · *team*<br>
+433/868/915 MHz front-end around the Nordic nRF905 with a differential loop-antenna L/C matching network, checked with an openEMS FDTD simulation of the routed trace. I wrote the SPI driver on an Orange Pi, tested the boards and pushed the 915 MHz link until it streamed Bad Apple between them.
 
-Also includes:
-- Photo evidence capture
-- Automatic WhatsApp alerts
-- Audited supervisor override flow
+`RF` `openEMS` `SPI` `Orange Pi`
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/IKGB105/STM32F446-Bovine-DevBoard"><img src="assets/bovine.jpg" alt="STM32F446 dev board render"></a>
 
-This is my strongest example of full-stack integration — hardware, firmware, and software working together outside a class assignment. It's the project that made me want to keep working across the whole stack instead of picking just one.
+**[STM32F446 Dev Board (ArmVaquita)](https://github.com/IKGB105/STM32F446-Bovine-DevBoard)**<br>
+2-layer board around an STM32F446 in QFP: USB power/programming, buttons, LEDs, BOOT/camera/I/O headers. Ground pour for short return paths and a DC analysis of the power-delivery network. Fabrication-ready Gerbers and drill files.
 
-### Robotic Arm Controlled by Vision — [OPI-Robotic-Arm-Control-Vision](https://github.com/IKGB105/OPI-Robotic-Arm-Control-Vision)
-Team project: a 4-servo arm copies a person's arm in real time, with no glove or sensors. A phone streams video over USB to an Orange Pi 4 Pro (RK3588), MediaPipe finds the pose and hand landmarks, and I wrote the vision math that turns them into servo angles (vectors and dot products for shoulder and elbow, shoulder-line rotation for the base, thumb–index distance for the gripper).
+`KiCad` `STM32F4` `PDN (DC)` `Gerbers`
+</td>
+<td width="50%" valign="top">
 
-### IK-Dron — 5" FPV Racing Drone
-[IK-Dron](https://github.com/IKGB105/IK-Dron)
+**[IoT Safety Checklist & Hardware Interlock](https://github.com/IKGB105/IOT-Safety-Checklist)**<br>
+Prototype for a food manufacturing plant, tested end to end (production rollout pending). Digitizes pre-shift machine checklists and physically interlocks startup: a Shelly relay in the start-button circuit only closes after the checklist is approved. Runs offline on a Raspberry Pi as its own Wi-Fi access point, web server and REST API, with photo evidence, WhatsApp alerts and an audited supervisor override.
 
-Team project (with [Orlando Contreras](https://github.com/DasReyxr)): diagnosed and flew a 5" racing drone after its original flight controller suffered an unrecoverable hardware failure. Migrated to a SpeedyBee F405 V4 stack on BetaFlight, then root-caused a "won't lift off, then disarms on takeoff" failure via the flight controller's CLI to a propeller/motor-rotation mismatch tripping BetaFlight's runaway-takeoff protection. Full day-by-day build log and a formal technical report included — real hardware/firmware debugging under a hard constraint (it has to actually fly).
+This is the project that made me want to work across the whole stack instead of picking one piece.
 
-**Strong systems/embedded fundamentals — good supporting evidence:**
- * **RFID Access Control System (STM32F446)** — [RFID-Access-Control-using-STM32F446RETx](https://github.com/IKGB105/RFID-Access-Control-using-STM32F446RETx)
+`Raspberry Pi` `Node.js` `REST API` `relay interlock`
+</td>
+</tr>
+</table>
 
- * **FreeRTOS on STM32** — part of [UNI-CODES](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/UNI-CODES).
+### More boards
 
- * **ARM Assembly** (13+ programs) — also in [UNI-CODES](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/UNI-CODES).
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://github.com/IKGB105/LM317-Adjustable-PowerSupply"><img src="assets/g-lm317.jpg" alt="LM317 power supply"></a><br><b>LM317 Adjustable Supply</b><br><sub>LTspice + KiCad + COMSOL. Simulation caught a 76 mV hand-calc error</sub></td>
+<td align="center" width="33%"><a href="https://github.com/IKGB105/LM2596-Adjustable-Buck-Converter"><img src="assets/g-lm2596.jpg" alt="LM2596 buck thermal map"></a><br><b>LM2596 Buck Converter</b><br><sub>Thermal limit was the catch diode, not the IC: traced to an isolated ground via</sub></td>
+<td align="center" width="33%"><a href="https://github.com/IKGB105/EFUSE-LTC4215-Telemetry-STM32"><img src="assets/g-telemetry.jpg" alt="eFuse telemetry board"></a><br><b>eFuse Telemetry (STM32F411)</b><br><sub>Reads current, voltage and fault state off the LTC4215 over I²C</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/IKGB105/PCBs-POWER-ELECTRONICS/tree/main/scr-controller"><img src="assets/g-scr.jpg" alt="SCR controller"></a><br><b>SCR Phase-Control Board</b><br><sub>Thyristor firing controller · <a href="https://github.com/IKGB105/PCBs-POWER-ELECTRONICS">Power Electronics PCBs</a></sub></td>
+<td align="center"><a href="https://github.com/IKGB105/PCBs-POWER-ELECTRONICS/tree/main/power-supply-protected"><img src="assets/g-power-supply.jpg" alt="Protected power supply"></a><br><b>Protected Power Supply</b><br><sub>Two boards (power + control) with short-circuit protection. Same repo also has a 24→120 V boost and an STM32 Class D amp</sub></td>
+<td align="center"><a href="https://github.com/IKGB105/PID-RLC"><img src="assets/g-pid.jpg" alt="Analog PID board"></a><br><b>Analog PID for an RLC Plant</b><br><sub>Op-amp PID by root locus, removes the ~53% step overshoot · <i>team</i></sub></td>
+</tr>
+</table>
 
+### Also here
 
-**More academic / isolated-piece exercises — solid work, but narrower in scope than the above:**
-
- * **Booth Multiplier** (VHDL) — Part of the [VHDL-LABS](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/VHDL-LABS/xilinx-labs/P7) coursework.
-
- * **IEEE-754 Floating-Point Calculator** (VHDL) — [IEEE-754-Calc-VHDL](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/IEEE-754-Calc-VHDL)
-
- * **FFT in Python** — [Py-FFT-Upscaling](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/Py-FFT-Upscaling)
-
- * **Transistor Amplifier Suite** (Python) — [transistor-designer-calculator](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/transistor-designer-calculator)
-
- * **RISC-V Simulator** — [RISC-V-CPU-Designs](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/RISC-V-CPU-Designs) — earlier computer-architecture coursework, kept for reference, not the current direction.
+- **[RFID Access Control (STM32F446)](https://github.com/IKGB105/RFID-Access-Control-using-STM32F446RETx)**: RC522 reader on a Nucleo, ID validation, outputs and a web dashboard.
+- **[PROYECTOS-UNI](https://github.com/IKGB105/PROYECTOS-UNI)**: coursework with history. [FreeRTOS on STM32 and 13+ ARM assembly programs](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/UNI-CODES), [RISC-V CPU](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/RISC-V-CPU-Designs), [IEEE-754 calculator in VHDL](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/IEEE-754-Calc-VHDL), [Booth multiplier](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/VHDL-LABS/xilinx-labs/P7), [FFT in Python](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/Py-FFT-Upscaling), [transistor amplifier designer](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/transistor-designer-calculator), [Open6009 DAQ driver](https://github.com/IKGB105/PROYECTOS-UNI/tree/main/Open6009).
+- **[COMSOL-Simulations](https://github.com/IKGB105/COMSOL-Simulations)**: thermal FEM from the power projects plus RF/EM coursework (cavities, waveguides, skin effect).
+- **[Py-ComplexCalc](https://github.com/IKGB105/Py-ComplexCalc)**: GUI solver for n×n complex/phasor linear systems.
+- **[Tailscale + WARP on ARM SBCs](https://github.com/IKGB105/ORANGEPI-tailscale-warp-tun-conflict)**: fix for the single-TUN kernel conflict via WARP's SOCKS5 proxy mode.
 
 ---
 
 ## Languages & Tools
 
-**PCB & Power:** KiCad, LTspice, COMSOL (thermal FEM), IR2110 gate drive, SPWM/dead-time  
-**Control:** state-space, pole placement, state observers, analog PID, MATLAB  
-**Signal Integrity:** openEMS (FDTD), S-parameter/impedance analysis  
-**Embedded Platforms:** STM32H5, STM32F411, STM32F446, Orange Pi, Raspberry Pi, Arduino, ESP32, AVR ATmega8515  
-**Programming:** Python (simulators, automation), C (embedded), ARM Assembly, C++ (a bit), AVR Assembly  
-**Tools & Debug:** Git, LaTeX, OpenOCD/GDB  
-**Earlier coursework:** Verilog, VHDL, Amaranth HDL, Xilinx (ISE/Vivado, Spartan-6), Gowin EDA (Tang Nano 1K), GTKWave
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat&logo=nodedotjs&logoColor=white) ![STM32](https://img.shields.io/badge/STM32-03234B?style=flat&logo=stmicroelectronics&logoColor=white) ![KiCad](https://img.shields.io/badge/KiCad-314CB0?style=flat&logo=kicad&logoColor=white) ![MATLAB](https://img.shields.io/badge/MATLAB-E16737?style=flat) ![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat&logo=raspberrypi&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black) ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white) ![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
 
----
-
-## Stats (if that matters)
-
-- 20+ completed projects
-- 10+ PCBs designed and routed in KiCad
-- 6 designs validated with LTspice/COMSOL/openEMS
-- 1 full-stack hardware/software prototype built for a real plant
-- ~10,000 lines of actual code (not counting exercises)
-- 6 programming languages
-- Cambridge English B2 certified
+| Area | Tools |
+|---|---|
+| **PCB & power** | KiCad, LTspice, COMSOL (thermal FEM), IR2110 gate drive, SPWM with dead-time, hot-swap protection |
+| **Control** | State-space, pole placement, state observers, analog PID, root locus, MATLAB, Jupyter |
+| **Embedded** | STM32 (H5, F4) with CubeMX/HAL, FreeRTOS, OpenOCD/GDB, BetaFlight, Orange Pi, Raspberry Pi, Arduino, ESP32, AVR |
+| **Software** | C, Python, JavaScript/Node.js (REST APIs), ARM & AVR assembly, C++ (some), MediaPipe |
+| **RF & EM simulation** | openEMS (FDTD), COMSOL RF/EM, Webots (drone sim) |
+| **Earlier coursework** | Verilog, VHDL, Amaranth HDL, Xilinx ISE/Vivado, Gowin EDA, GTKWave |
