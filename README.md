@@ -1,4 +1,4 @@
-# Hi, I'm Iker 👋
+# Hi, I'm Iker
 ### Embedded Systems & Systems Integration — Automotive & Drones
 
 [![Website](https://img.shields.io/badge/Website-ikgb105.github.io-0F3460?style=flat)](https://ikgb105.github.io/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Iker_García-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/iker-emiliano-garcia-barrera/) [![CV](https://img.shields.io/badge/CV-PDF-E94560?style=flat)](https://ikgb105.github.io/CV.pdf) ![Location](https://img.shields.io/badge/Aguascalientes,_Mexico-555?style=flat)
